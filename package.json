@@ -1,0 +1,18 @@
+{
+  "name": "quantum-fest-2k26-paper-presentation",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Paper Presentation platform for Quantum Fest 2K26 with pre-existing team database, FCFS auto-scheduling, user dashboard, and admin schedule management.",
+  "scripts": {
+    "dev": "npx serve .",
+    "start": "npx serve ."
+  },
+  "keywords": [
+    "quantum-fest",
+    "paper-presentation",
+    "fcfs-scheduling",
+    "pre-existing-teams"
+  ],
+  "author": "Google Antigravity Pair Programmer",
+  "license": "MIT"
+}

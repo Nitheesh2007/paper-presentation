@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quantum Fest 2K26 — Paper Presentation Command Portal</title>
+  <meta name="description" content="Quantum Fest 2K26 official paper presentation portal. Chief Guest: Mr. V. Manimaran. Venue: Hall No. 302. Admin Schedule Control & Paper Submissions." />
+  
+  <style>
+/* Quantum Fest 2K26 - Ultra-Clean High-Contrast Command Interface */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Outfit:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap');
+
+:root {
+  --bg-dark: #030712;
+  --bg-sidebar: #090d16;
+  --bg-card: rgba(15, 23, 42, 0.9);
+  --bg-card-hover: rgba(30, 41, 59, 0.95);
+  
+  --border-color: rgba(255, 255, 255, 0.14);
+  --border-glow: rgba(0, 242, 254, 0.5);
+  
+  --primary-cyan: #00f2fe;
+  --primary-blue: #3b82f6;
+  --primary-indigo: #6366f1;
+  --primary-purple: #c084fc;
+  --accent-gold: #fbbf24;
+  --accent-emerald: #10b981;
+  --accent-rose: #f43f5e;
+  
+  --text-main: #ffffff;
+  --text-muted: #cbd5e1;
+  --text-dim: #94a3b8;
+
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-dark);
+  background-image: 
+    radial-gradient(ellipse at top left, rgba(99, 102, 241, 0.18) 0%, transparent 50%),
+    radial-gradient(ellipse at bottom right, rgba(0, 242, 254, 0.18) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.8) 0%, transparent 100%);
+  background-attachment: fixed;
+  color: var(--text-main);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+.ambient-glow {
+  position: fixed;
+  border-radius: 9999px;
+  filter: blur(120px);
+  pointer-events: none;
+  z-index: 0;
+}
+.glow-1 { top: -100px; left: -100px; width: 500px; height: 500px; background: rgba(99, 102, 241, 0.22); }
+.glow-2 { bottom: -100px; right: -100px; width: 500px; height: 500px; background: rgba(0, 242, 254, 0.2); }
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+.app-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 280px;
+  background: var(--bg-sidebar);
+  border-right: 1.5px solid var(--border-color);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px;
+  position: fixed;
+  top: 0; bottom: 0; left: 0;
+  z-index: 50;
+  transition: all 0.3s ease;
+}
+
+.main-wrapper {
+  flex: 1;
+  margin-left: 280px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+@media (max-width: 1024px) {
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    border-right: none;
+    border-bottom: 1.5px solid var(--border-color);
+  }
+  .main-wrapper {
+    margin-left: 0;
+  }
+  .app-container {
+    flex-direction: column;
+  }
+}
+
+/* Glass Panels with High Definition Borders */
+.glass-panel {
+  background: var(--bg-card);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1.5px solid var(--border-color);
+  border-radius: 24px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  transition: all 0.25s ease;
+}
+
+.glass-panel:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+}
+
+/* Navigation Items */
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  color: var(--text-muted);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+}
+
+.nav-item:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.nav-item.active {
+  color: #030712;
+  background: linear-gradient(135deg, #00f2fe 0%, #3b82f6 100%);
+  font-weight: 800;
+  box-shadow: 0 8px 25px rgba(0, 242, 254, 0.4);
+}
+
+.nav-item.admin-active {
+  color: #ffffff;
+  background: linear-gradient(135deg, #a855f7 0%, #6366f1 100%);
+  font-weight: 800;
+  box-shadow: 0 8px 25px rgba(168, 85, 247, 0.4);
+}
+
+/* Gradients */
+.gradient-text-cyan {
+  background: linear-gradient(135deg, #00f2fe 0%, #38bdf8 50%, #a855f7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-text-gold {
+  background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-family: var(--font-heading);
+}
+
+.badge-cyan {
+  background: rgba(0, 242, 254, 0.15);
+  color: #38bdf8;
+  border: 1px solid rgba(0, 242, 254, 0.4);
+}
+
+.badge-gold {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.5);
+}
+
+.badge-purple {
+  background: rgba(168, 85, 247, 0.2);
+  color: #d8b4fe;
+  border: 1px solid rgba(168, 85, 247, 0.5);
+}
+
+.badge-emerald {
+  background: rgba(16, 185, 129, 0.2);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.5);
+}
+
+.badge-readonly {
+  background: rgba(107, 114, 128, 0.25);
+  color: #e5e7eb;
+  border: 1px solid rgba(156, 163, 175, 0.4);
+}
+
+/* High Contrast Buttons */
+.btn-primary {
+  background: linear-gradient(135deg, #00f2fe 0%, #3b82f6 100%);
+  color: #000000;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 0.95rem;
+  padding: 14px 28px;
+  border-radius: 14px;
+  border: 1px solid rgba(0, 242, 254, 0.5);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 20px rgba(0, 242, 254, 0.35);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0, 242, 254, 0.6);
+  filter: brightness(1.1);
+}
+
+.btn-secondary {
+  background: rgba(30, 41, 59, 0.9);
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 12px 24px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.25s ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(51, 65, 85, 1);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-1px);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
+  color: #000000;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 0.95rem;
+  padding: 14px 28px;
+  border-radius: 14px;
+  border: 1px solid rgba(245, 158, 11, 0.5);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 20px rgba(245, 158, 11, 0.35);
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(245, 158, 11, 0.6);
+  filter: brightness(1.08);
+}
+
+/* Clear Form Controls */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-label {
+  font-size: 0.825rem;
+  font-weight: 800;
+  color: #cbd5e1;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-family: var(--font-heading);
+}
+
+.form-input {
+  width: 100%;
+  background: #090d16;
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+  padding: 15px 20px;
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.form-input::placeholder {
+  color: #64748b;
+  font-weight: 500;
+}
+
+.form-input:focus {
+  border-color: var(--primary-cyan);
+  box-shadow: 0 0 0 4px rgba(0, 242, 254, 0.2);
+  background: #0f172a;
+}
+
+/* Crisp Table Styling */
+.schedule-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 12px;
+}
+
+.schedule-table th {
+  padding: 16px 20px;
+  text-align: left;
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  color: #cbd5e1;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 800;
+}
+
+.schedule-table tbody tr {
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid var(--border-color);
+  transition: all 0.25s ease;
+  border-radius: 16px;
+}
+
+.schedule-table tbody tr:hover {
+  background: rgba(30, 41, 59, 0.95);
+  transform: translateY(-2px);
+}
+
+.schedule-table tbody tr.your-team-row {
+  background: rgba(245, 158, 11, 0.12);
+  border: 1.5px solid rgba(245, 158, 11, 0.6);
+  box-shadow: 0 0 25px rgba(245, 158, 11, 0.2);
+}
+
+.schedule-table td {
+  padding: 20px;
+  vertical-align: middle;
+}
+
+.schedule-table td:first-child {
+  border-top-left-radius: 16px;
+  border-bottom-left-radius: 16px;
+}
+
+.schedule-table td:last-child {
+  border-top-right-radius: 16px;
+  border-bottom-right-radius: 16px;
+}
+
+.stat-card {
+  background: rgba(9, 13, 22, 0.9);
+  border: 1.5px solid var(--border-color);
+  border-radius: 20px;
+  padding: 20px;
+  transition: all 0.25s ease;
+}
+
+.stat-card:hover {
+  border-color: rgba(0, 242, 254, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Layout Utilities */
+.min-h-screen { min-height: 100vh; }
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.flex-1 { flex: 1 1 0%; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+.justify-end { justify-content: flex-end; }
+.grid { display: grid; }
+.grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+
+@media (min-width: 768px) {
+  .md\:flex-row { flex-direction: row; }
+  .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .md\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .md\:p-8 { padding: 2rem; }
+}
+
+.gap-2 { gap: 0.5rem; }
+.gap-3 { gap: 0.75rem; }
+.gap-4 { gap: 1rem; }
+.gap-6 { gap: 1.5rem; }
+.gap-8 { gap: 2rem; }
+
+.space-y-3 > * + * { margin-top: 0.75rem; }
+.space-y-4 > * + * { margin-top: 1rem; }
+.space-y-5 > * + * { margin-top: 1.25rem; }
+.space-y-6 > * + * { margin-top: 1.5rem; }
+.space-y-8 > * + * { margin-top: 2rem; }
+
+.max-w-7xl { max-width: 80rem; }
+.max-w-4xl { max-width: 56rem; }
+.max-w-md { max-width: 28rem; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.w-full { width: 100%; }
+
+.p-4 { padding: 1rem; }
+.p-6 { padding: 1.5rem; }
+.p-8 { padding: 2rem; }
+
+.text-xs { font-size: 0.8rem; line-height: 1.15rem; }
+.text-sm { font-size: 0.9rem; line-height: 1.35rem; }
+.text-base { font-size: 1rem; line-height: 1.5rem; }
+.text-lg { font-size: 1.15rem; line-height: 1.75rem; }
+.text-xl { font-size: 1.3rem; line-height: 1.85rem; }
+.text-2xl { font-size: 1.6rem; line-height: 2.1rem; }
+.text-3xl { font-size: 2rem; line-height: 2.35rem; }
+.text-4xl { font-size: 2.4rem; line-height: 2.7rem; }
+
+.font-medium { font-weight: 500; }
+.font-semibold { font-weight: 600; }
+.font-bold { font-weight: 700; }
+.font-extrabold { font-weight: 800; }
+.font-black { font-weight: 900; }
+.font-mono { font-family: var(--font-mono); }
+
+.text-white { color: #ffffff; }
+.text-slate-300 { color: #cbd5e1; }
+.text-slate-400 { color: #94a3b8; }
+.text-slate-500 { color: #64748b; }
+.text-cyan-300 { color: #67e8f9; }
+.text-cyan-400 { color: #22d3ee; }
+.text-purple-300 { color: #d8b4fe; }
+.text-amber-300 { color: #fde047; }
+.text-amber-400 { color: #fbbf24; }
+.text-rose-400 { color: #fb7185; }
+
+.hidden { display: none; }
+.text-center { text-align: center; }
+.uppercase { text-transform: uppercase; }
+  </style>
+</head>
+<body>
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <div id="root"></div>
+
+  <script>
+// ----------------------------------------------------------------------
+// 1. EVENT SPECIFICATION & DATA ARCHITECTURE
+// ----------------------------------------------------------------------
+window.EVENT_DETAILS = {
+  functionName: "Quantum Fest 2K26",
+  eventName: "Paper Presentation",
+  guestName: "Mr. V. Manimaran",
+  venue: "Hall No. 302",
+  slot: "Slot – 2",
+  eventTime: "9:00 AM – 10:30 AM",
+  description: "Participants will present their research paper or innovative idea before the judging panel. The presentation should demonstrate the significance of the topic, technical knowledge, originality, and practical relevance. Each team should consist of 2 to 3 members and complete their presentation within the allotted time.",
+  scheduleNote: "Presentation start times for each team are officially assigned by the Admin. Upon logging in, participants can view their assigned presentation time slot.",
+  teamRequirement: "2–3 members per team"
+};
+
+window.INITIAL_SETTINGS = {
+  eventName: "Quantum Fest 2K26 — Paper Presentation",
+  subTitle: "Guest: Mr. V. Manimaran • Hall No. 302 • Slot – 2 • 9:00 AM – 10:30 AM",
+  eventDate: "20 August 2026",
+  displayDate: "20 August 2026",
+  startTime: "09:00",
+  slotDurationMinutes: 8,
+  defaultVenue: "Hall No. 302",
+  allowSubmissionEdits: true,
+  isOfficialScheduleLocked: false,
+  announcement: "📢 Quantum Fest 2K26 Paper Presentation • Chief Guest: Mr. V. Manimaran • Venue: Hall No. 302 • Timing: 9:00 AM – 10:30 AM"
+};
+
+window.ADMIN_ACCOUNT = {
+  email: "admin@quantumfest.edu",
+  passcode: "nitheeshy2007",
+  name: "Event Coordinator (Admin)",
+  role: "Admin"
+};
+
+// ----------------------------------------------------------------------
+// 2. STATE MANAGER WITH SAFESTORAGE & REALTIME SYNC
+// ----------------------------------------------------------------------
+const STORAGE_KEYS = {
+  TEAMS: "qf26_teams_db_v18",
+  SUBMISSIONS: "qf26_submissions_db_v18",
+  SETTINGS: "qf26_settings_db_v18",
+  SCHEDULE: "qf26_official_schedule_db_v18"
+};
+
+const memoryStore = {};
+const safeStorage = {
+  getItem: function(key) {
+    try {
+      return localStorage.getItem(key) || memoryStore[key] || null;
+    } catch (e) {
+      return memoryStore[key] || null;
+    }
+  },
+  setItem: function(key, value) {
+    memoryStore[key] = value;
+    try {
+      localStorage.setItem(key, value);
+    } catch (e) {}
+  },
+  removeItem: function(key) {
+    delete memoryStore[key];
+    try {
+      localStorage.removeItem(key);
+    } catch (e) {}
+  }
+};
+
+class StateManager {
+  constructor() {
+    this.listeners = [];
+    this.init();
+  }
+
+  init() {
+    if (!safeStorage.getItem(STORAGE_KEYS.TEAMS)) {
+      safeStorage.setItem(STORAGE_KEYS.TEAMS, JSON.stringify([]));
+    }
+    if (!safeStorage.getItem(STORAGE_KEYS.SUBMISSIONS)) {
+      safeStorage.setItem(STORAGE_KEYS.SUBMISSIONS, JSON.stringify({}));
+    }
+    if (!safeStorage.getItem(STORAGE_KEYS.SETTINGS)) {
+      safeStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(window.INITIAL_SETTINGS));
+    }
+  }
+
+  getTeams() {
+    try {
+      const data = safeStorage.getItem(STORAGE_KEYS.TEAMS);
+      return data ? JSON.parse(data) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  getSubmissions() {
+    try {
+      const data = safeStorage.getItem(STORAGE_KEYS.SUBMISSIONS);
+      return data ? JSON.parse(data) : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  getSettings() {
+    try {
+      const data = safeStorage.getItem(STORAGE_KEYS.SETTINGS);
+      return data ? JSON.parse(data) : window.INITIAL_SETTINGS;
+    } catch (e) {
+      return window.INITIAL_SETTINGS;
+    }
+  }
+
+  getTeamForUser(email) {
+    if (!email) return null;
+    if (email === window.ADMIN_ACCOUNT.email) {
+      return { isAdmin: true };
+    }
+    const teams = this.getTeams();
+    const cleanEmail = email.toLowerCase().trim();
+    return teams.find(team => 
+      team.members.some(member => member.email.toLowerCase() === cleanEmail)
+    ) || null;
+  }
+
+  getAccountDetailsForEmail(email) {
+    if (!email) return null;
+    if (email.toLowerCase() === window.ADMIN_ACCOUNT.email.toLowerCase()) {
+      return {
+        email: window.ADMIN_ACCOUNT.email,
+        name: window.ADMIN_ACCOUNT.name,
+        role: "Admin",
+        isAdmin: true,
+        team: null
+      };
+    }
+
+    const team = this.getTeamForUser(email);
+    if (!team) return null;
+
+    const member = team.members.find(m => m.email.toLowerCase() === email.toLowerCase());
+    return {
+      email: member ? member.email : email,
+      name: member ? member.name : email.split("@")[0],
+      role: member ? member.role : "Member",
+      isAdmin: false,
+      team: team
+    };
+  }
+
+  assignTeamTime(teamId, assignedTime) {
+    const teams = this.getTeams();
+    const team = teams.find(t => t.teamId === teamId);
+    if (team) {
+      team.assignedTime = assignedTime;
+      safeStorage.setItem(STORAGE_KEYS.TEAMS, JSON.stringify(teams));
+      this.notifyListeners();
+    }
+  }
+
+  autoAssignAllTimes(startHourStr = "09:00", durationMins = 8) {
+    const teams = this.getTeams();
+    const [startH, startM] = startHourStr.split(":").map(Number);
+    let curMins = startH * 60 + startM;
+
+    teams.forEach((t, i) => {
+      const sH = Math.floor(curMins / 60);
+      const sM = curMins % 60;
+      const endTotal = curMins + durationMins;
+      const eH = Math.floor(endTotal / 60);
+      const eM = endTotal % 60;
+
+      const fmt = (h, m) => {
+        const period = h >= 12 ? "PM" : "AM";
+        const h12 = h % 12 === 0 ? 12 : h % 12;
+        const mStr = m < 10 ? `0${m}` : m;
+        return `${h12}:${mStr} ${period}`;
+      };
+
+      t.assignedTime = `${fmt(sH, sM)} – ${fmt(eH, eM)}`;
+      curMins = endTotal;
+    });
+
+    safeStorage.setItem(STORAGE_KEYS.TEAMS, JSON.stringify(teams));
+    this.notifyListeners();
+  }
+
+  savePaperSubmission(teamId, submissionData) {
+    const submissions = this.getSubmissions();
+    const existing = submissions[teamId];
+    const nowISO = new Date().toISOString();
+    const timestamp = existing ? (existing.submissionTimestamp || nowISO) : nowISO;
+    const submissionId = existing ? existing.submissionId : `QF26-PP-${Math.floor(1000 + Math.random() * 9000)}`;
+
+    const updated = {
+      ...submissionData,
+      teamId: teamId,
+      submissionId: submissionId,
+      submissionTimestamp: timestamp,
+      lastUpdated: nowISO
+    };
+
+    submissions[teamId] = updated;
+    safeStorage.setItem(STORAGE_KEYS.SUBMISSIONS, JSON.stringify(submissions));
+    this.notifyListeners();
+    return updated;
+  }
+
+  getCalculatedSchedule() {
+    const settings = this.getSettings();
+    const teams = this.getTeams();
+    const submissions = this.getSubmissions();
+
+    return teams.map((team, index) => {
+      const orderNumber = index + 1;
+      const sub = submissions[team.teamId] || null;
+
+      return {
+        order: orderNumber,
+        teamId: team.teamId,
+        teamName: team.teamName,
+        members: team.members,
+        leaderEmail: team.leaderEmail,
+        timeSlot: team.assignedTime || "Pending Admin Assignment",
+        venue: settings.defaultVenue || "Hall No. 302",
+        slotName: `Slot – ${orderNumber}`,
+        date: settings.displayDate || "20 August 2026",
+        submission: sub,
+        isSubmitted: !!sub,
+        isTimeAssigned: !!team.assignedTime
+      };
+    });
+  }
+
+  subscribe(listener) {
+    this.listeners.push(listener);
+    return () => {
+      this.listeners = this.listeners.filter(l => l !== listener);
+    };
+  }
+
+  notifyListeners() {
+    this.listeners.forEach(l => {
+      try { l(); } catch (e) {}
+    });
+  }
+}
+
+window.appState = new StateManager();
+
+// Real-time multi-window polling sync
+setInterval(() => {
+  window.appState.notifyListeners();
+}, 2000);
+
+// ----------------------------------------------------------------------
+// 3. APPLICATION RENDER ENGINE
+// ----------------------------------------------------------------------
+(function() {
+  let currentAccount = null; 
+  let loginMode = "participant";
+  let activeTab = "dashboard";
+  let toastMessage = null;
+  let toastType = "info";
+  let toastTimer = null;
+  let adminSelectedSub = null;
+
+  function showToast(msg, type = "info") {
+    toastMessage = msg;
+    toastType = type;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastMessage = null;
+      render();
+    }, 4000);
+    render();
+  }
+
+  window.app = {
+    setLoginMode: function(mode) {
+      loginMode = mode;
+      render();
+    },
+    fillAdminEmail: function() {
+      const el = document.getElementById("adminEmail");
+      if (el) el.value = window.ADMIN_ACCOUNT.email;
+    },
+    loginParticipant: function(email, teamNameInput, password) {
+      if (!email || !email.trim()) {
+        showToast("Please enter your email address!", "error");
+        return;
+      }
+      if (!teamNameInput || !teamNameInput.trim()) {
+        showToast("Please enter your Team Name!", "error");
+        return;
+      }
+      if (!password || password.trim() !== "123456") {
+        showToast("Incorrect User Password! Please enter default password: 123456", "error");
+        return;
+      }
+
+      const cleanEmail = email.trim().toLowerCase();
+      const cleanTeamName = teamNameInput.trim();
+      const teams = window.appState.getTeams();
+      
+      let team = window.appState.getTeamForUser(cleanEmail);
+      if (!team) {
+        const nextNum = teams.length + 1;
+        const teamId = `QF26-T${nextNum < 10 ? '00' + nextNum : nextNum < 100 ? '0' + nextNum : nextNum}`;
+        const namePrefix = cleanEmail.split("@")[0];
+        const formattedName = namePrefix.charAt(0).toUpperCase() + namePrefix.slice(1);
+        
+        team = {
+          teamId: teamId,
+          teamName: cleanTeamName,
+          leaderEmail: cleanEmail,
+          members: [
+            { name: formattedName, email: cleanEmail, role: "Team Leader" }
+          ],
+          assignedTime: "", 
+          registeredDate: new Date().toISOString()
+        };
+
+        teams.push(team);
+        safeStorage.setItem(STORAGE_KEYS.TEAMS, JSON.stringify(teams));
+        window.appState.notifyListeners();
+      } else {
+        team.teamName = cleanTeamName;
+        safeStorage.setItem(STORAGE_KEYS.TEAMS, JSON.stringify(teams));
+        window.appState.notifyListeners();
+      }
+
+      const acc = window.appState.getAccountDetailsForEmail(cleanEmail);
+      currentAccount = acc;
+      activeTab = "dashboard";
+      showToast(`Logged in successfully! Team: ${acc.team.teamName} (${acc.team.teamId}).`, "success");
+      render();
+    },
+    loginAdmin: function(email, passcode) {
+      if (!email || email.trim().toLowerCase() !== window.ADMIN_ACCOUNT.email.toLowerCase()) {
+        showToast(`Invalid Administrator email address! Suggested email: ${window.ADMIN_ACCOUNT.email}`, "error");
+        return;
+      }
+      if (passcode !== window.ADMIN_ACCOUNT.passcode) {
+        showToast("Incorrect Admin Passcode!", "error");
+        return;
+      }
+
+      currentAccount = {
+        email: window.ADMIN_ACCOUNT.email,
+        name: window.ADMIN_ACCOUNT.name,
+        role: "Admin",
+        isAdmin: true,
+        team: null
+      };
+      activeTab = "admin";
+      showToast("Administrator Authentication Successful!", "success");
+      render();
+    },
+    logout: function() {
+      currentAccount = null;
+      activeTab = "dashboard";
+      showToast("Logged out successfully.", "info");
+      render();
+    },
+    setTab: function(tab) {
+      activeTab = tab;
+      render();
+    },
+    assignTeamTime: function(teamId, timeStr) {
+      if (!timeStr || !timeStr.trim()) {
+        showToast("Please enter a valid schedule time string (e.g. 9:00 AM – 9:08 AM)", "error");
+        return;
+      }
+      window.appState.assignTeamTime(teamId, timeStr.trim());
+      showToast(`Schedule time set to ${timeStr} for ${teamId}`, "success");
+    },
+    autoAssignAllTimes: function() {
+      window.appState.autoAssignAllTimes("09:00", 8);
+      showToast("Auto-assigned 8-minute presentation slots starting at 9:00 AM for all teams!", "success");
+    },
+    handleFileSelect: function(input) {
+      const file = input.files[0];
+      if (!file) return;
+
+      const maxBytes = 50 * 1024 * 1024;
+      if (file.size > maxBytes) {
+        showToast("File size exceeds maximum allowed limit of 50 MB!", "error");
+        return;
+      }
+
+      window.selectedUploadFile = {
+        name: file.name,
+        size: `${(file.size / (1024 * 1024)).toFixed(1)} MB`,
+        type: file.type || "application/octet-stream"
+      };
+
+      showToast(`Attached file: ${file.name} (${(file.size / (1024 * 1024)).toFixed(1)} MB)`, "info");
+      render();
+    },
+    submitPaperForm: function(e) {
+      e.preventDefault();
+      if (!currentAccount || !currentAccount.team) return;
+
+      const title = document.getElementById("paperTitle")?.value || "";
+
+      if (!title.trim()) {
+        showToast("Please enter a Paper Title!", "error");
+        return;
+      }
+
+      const existingSub = window.appState.getSubmissions()[currentAccount.team.teamId];
+      const fileData = window.selectedUploadFile || (existingSub ? {
+        name: existingSub.fileName,
+        size: existingSub.fileSize,
+        type: existingSub.fileType
+      } : null);
+
+      if (!fileData) {
+        showToast("Please attach a PPT, PPTX, or PDF presentation file!", "error");
+        return;
+      }
+
+      const payload = {
+        paperTitle: title,
+        fileName: fileData.name,
+        fileSize: fileData.size,
+        fileType: fileData.type,
+        uploadedBy: currentAccount.email,
+        uploadedByName: currentAccount.name,
+        teamName: currentAccount.team.teamName
+      };
+
+      window.appState.savePaperSubmission(currentAccount.team.teamId, payload);
+      showToast("Paper presentation successfully submitted for your team!", "success");
+      activeTab = "dashboard";
+      render();
+    },
+    viewSubModal: function(teamId) {
+      const subs = window.appState.getSubmissions();
+      adminSelectedSub = subs[teamId] || null;
+      render();
+    },
+    closeSubModal: function() {
+      adminSelectedSub = null;
+      render();
+    },
+    downloadMockFile: function(fileName) {
+      showToast(`Downloading file: ${fileName}`, "info");
+    }
+  };
+
+  function render() {
+    const root = document.getElementById("root");
+    if (!root) return;
+
+    try {
+      const settings = window.appState.getSettings();
+      const schedule = window.appState.getCalculatedSchedule();
+      const submissions = window.appState.getSubmissions();
+      const teams = window.appState.getTeams();
+
+      if (!currentAccount) {
+        root.innerHTML = renderLoginScreen(settings);
+        return;
+      }
+
+      const myTeam = currentAccount.team;
+      const mySubmission = myTeam ? submissions[myTeam.teamId] : null;
+
+      root.innerHTML = `
+        <div class="app-container">
+          ${toastMessage ? `
+            <div class="fixed top-6 right-6 z-50 px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3 backdrop-blur-xl transition-all border ${
+              toastType === "success" ? "bg-emerald-950/90 text-emerald-200 border-emerald-500/50" :
+              toastType === "error" ? "bg-rose-950/90 text-rose-200 border-rose-500/50" :
+              "bg-cyan-950/90 text-cyan-200 border-cyan-500/50"
+            }">
+              <span class="text-xl">${toastType === "success" ? "✅" : toastType === "error" ? "❌" : "ℹ️"}</span>
+              <span class="font-extrabold text-sm">${toastMessage}</span>
+            </div>
+          ` : ''}
+
+          <!-- Sidebar Command Navigation -->
+          <aside class="sidebar">
+            <div class="space-y-8">
+              <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-cyan-400 via-blue-500 to-purple-600 flex items-center justify-center font-black text-slate-950 text-2xl shadow-xl shadow-cyan-500/40 border border-white/30">
+                  QF
+                </div>
+                <div>
+                  <h1 class="font-black text-xl leading-none gradient-text-cyan">Quantum Fest</h1>
+                  <span class="text-xs font-mono text-purple-300 font-extrabold tracking-wider block mt-1">PAPER PRESENTATION</span>
+                </div>
+              </div>
+
+              <!-- Navigation Links -->
+              <nav class="space-y-2.5">
+                <button
+                  onclick="window.app.setTab('dashboard')"
+                  class="nav-item ${activeTab === 'dashboard' ? 'active' : ''}"
+                >
+                  <span class="text-xl">📊</span> Dashboard
+                </button>
+
+                <button
+                  onclick="window.app.setTab('event-info')"
+                  class="nav-item ${activeTab === 'event-info' ? 'active' : ''}"
+                >
+                  <span class="text-xl">📝</span> Event Specifications
+                </button>
+
+                ${!currentAccount?.isAdmin ? `
+                  <button
+                    onclick="window.app.setTab('submit')"
+                    class="nav-item ${activeTab === 'submit' ? 'active' : ''}"
+                  >
+                    <span class="text-xl">📄</span> Paper Submission
+                    ${mySubmission ? '<span class="w-2.5 h-2.5 rounded-full bg-emerald-400 ml-auto shadow-md"></span>' : ''}
+                  </button>
+                ` : ''}
+
+                <button
+                  onclick="window.app.setTab('schedule')"
+                  class="nav-item ${activeTab === 'schedule' ? 'active' : ''}"
+                >
+                  <span class="text-xl">🗓️</span> Presentation Schedule
+                </button>
+
+                ${currentAccount?.isAdmin ? `
+                  <button
+                    onclick="window.app.setTab('admin')"
+                    class="nav-item ${activeTab === 'admin' ? 'admin-active' : ''}"
+                  >
+                    <span class="text-xl">⚙️</span> Admin Hub (${teams.length})
+                  </button>
+                ` : ''}
+              </nav>
+            </div>
+
+            <!-- Profile & Logout Card -->
+            <div class="bg-slate-900/90 p-4 rounded-2xl border border-white/15 space-y-3 shadow-lg">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-purple-600 text-slate-950 font-black flex items-center justify-center text-base shadow-md">
+                  ${currentAccount.name.charAt(0).toUpperCase()}
+                </div>
+                <div class="overflow-hidden">
+                  <span class="font-extrabold text-white block text-sm truncate">${currentAccount.name}</span>
+                  <span class="text-xs text-slate-300 font-mono block truncate">${currentAccount.email}</span>
+                </div>
+              </div>
+
+              <div class="pt-2 border-t border-white/15 flex items-center justify-between">
+                <span class="text-xs font-black uppercase tracking-wider text-cyan-300">
+                  ${currentAccount.isAdmin ? "🛡️ ADMIN" : myTeam ? myTeam.teamId : "USER"}
+                </span>
+                <button onclick="window.app.logout()" class="text-xs font-black text-rose-400 hover:text-rose-300 hover:underline">
+                  Logout 🚪
+                </button>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Main Command Interface Workspace -->
+          <div class="main-wrapper">
+            <!-- Header Command Strip -->
+            <header class="p-6 md:p-8 border-b border-white/15 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-950/80 backdrop-blur-md">
+              <div>
+                <span class="badge badge-gold mb-2">🎉 QUANTUM FEST 2K26 PORTAL</span>
+                <h2 class="text-3xl font-black text-white tracking-tight">Paper Presentation Hub</h2>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3">
+                <div class="stat-card py-2.5 px-4 flex items-center gap-3">
+                  <span class="text-2xl">📍</span>
+                  <div>
+                    <span class="text-xs text-slate-400 uppercase font-black block">Venue</span>
+                    <span class="font-extrabold text-white text-sm">Hall No. 302</span>
+                  </div>
+                </div>
+
+                <div class="stat-card py-2.5 px-4 flex items-center gap-3">
+                  <span class="text-2xl">👨‍🏫</span>
+                  <div>
+                    <span class="text-xs text-slate-400 uppercase font-black block">Chief Guest</span>
+                    <span class="font-extrabold text-cyan-300 text-sm">Mr. V. Manimaran</span>
+                  </div>
+                </div>
+
+                <div class="stat-card py-2.5 px-4 flex items-center gap-3">
+                  <span class="text-2xl">⏰</span>
+                  <div>
+                    <span class="text-xs text-slate-400 uppercase font-black block">Event Time</span>
+                    <span class="font-extrabold text-purple-300 text-sm">9:00 AM – 10:30 AM</span>
+                  </div>
+                </div>
+              </div>
+            </header>
+
+            <!-- Main Workspace Body -->
+            <main class="p-6 md:p-8 flex-1">
+              ${activeTab === "dashboard" ? renderDashboard(currentAccount, myTeam, mySubmission) : ''}
+              ${activeTab === "event-info" ? renderEventInfo() : ''}
+              ${activeTab === "submit" && !currentAccount?.isAdmin ? renderPaperSubmission(currentAccount, myTeam, mySubmission, settings) : ''}
+              ${activeTab === "schedule" ? renderCompleteSchedule(schedule, myTeam) : ''}
+              ${activeTab === "admin" && currentAccount?.isAdmin ? renderAdminPanel(schedule, settings, submissions, teams) : ''}
+            </main>
+          </div>
+        </div>
+      `;
+    } catch (err) {
+      console.error("Render Error:", err);
+    }
+  }
+
+  // ------------------------------------------------------------------
+  // LOGIN SCREEN RENDERER WITH SUGGESTED ADMIN EMAIL HINT
+  // ------------------------------------------------------------------
+  function renderLoginScreen(settings) {
+    return `
+      <div class="min-h-screen flex flex-col items-center justify-center p-6 relative">
+        ${toastMessage ? `
+          <div class="fixed top-6 right-6 z-50 px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3 backdrop-blur-xl transition-all border ${
+            toastType === "success" ? "bg-emerald-950/90 text-emerald-200 border-emerald-500/50" :
+            toastType === "error" ? "bg-rose-950/90 text-rose-200 border-rose-500/50" :
+            "bg-cyan-950/90 text-cyan-200 border-cyan-500/50"
+          }">
+            <span class="text-xl">${toastType === "success" ? "✅" : toastType === "error" ? "❌" : "ℹ️"}</span>
+            <span class="font-extrabold text-sm">${toastMessage}</span>
+          </div>
+        ` : ''}
+
+        <div class="w-full max-w-md space-y-8">
+          <div class="text-center space-y-3">
+            <div class="w-24 h-24 rounded-3xl bg-gradient-to-tr from-cyan-400 via-blue-500 to-purple-600 flex items-center justify-center font-black text-slate-950 text-5xl mx-auto shadow-2xl shadow-cyan-500/40 border border-white/30">
+              QF
+            </div>
+            <div>
+              <h1 class="text-4xl font-black text-white tracking-tight gradient-text-cyan">Quantum Fest 2K26</h1>
+              <p class="text-base font-extrabold text-cyan-300 mt-1">Paper Presentation Portal</p>
+              <p class="text-xs text-slate-300 mt-1">Chief Guest: <b class="text-white">Mr. V. Manimaran</b> • Hall No. 302 • 9:00 AM – 10:30 AM</p>
+            </div>
+          </div>
+
+          <div class="glass-panel p-8 space-y-6 border-t-4 border-t-cyan-400">
+            <div class="flex border-b border-white/15">
+              <button
+                onclick="window.app.setLoginMode('participant')"
+                class="flex-1 py-3.5 font-black text-sm uppercase tracking-wider transition-all border-b-2 ${
+                  loginMode === 'participant' ? "text-cyan-400 border-cyan-400" : "text-slate-400 border-transparent hover:text-white"
+                }"
+              >
+                👤 Participant Login
+              </button>
+              <button
+                onclick="window.app.setLoginMode('admin')"
+                class="flex-1 py-3.5 font-black text-sm uppercase tracking-wider transition-all border-b-2 ${
+                  loginMode === 'admin' ? "text-purple-400 border-purple-400" : "text-slate-400 border-transparent hover:text-white"
+                }"
+              >
+                🛡️ Admin Login
+              </button>
+            </div>
+
+            ${loginMode === 'participant' ? `
+              <form onsubmit="event.preventDefault(); window.app.loginParticipant(document.getElementById('loginEmail').value, document.getElementById('loginTeamName').value, document.getElementById('loginPass').value)" class="space-y-5">
+                <div class="form-group">
+                  <label class="form-label">✉️ User Email Address</label>
+                  <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="e.g. nitheesh@gmail.com"
+                    class="form-input"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">👥 Team Name</label>
+                  <input
+                    type="text"
+                    id="loginTeamName"
+                    placeholder="e.g. Tech Warriors"
+                    class="form-input"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">🔑 Password (Default: 123456)</label>
+                  <input
+                    type="password"
+                    id="loginPass"
+                    placeholder="Enter default password (123456)"
+                    class="form-input"
+                    required
+                  />
+                </div>
+
+                <button type="submit" class="btn-primary w-full justify-center py-4 text-base mt-2">
+                  🚀 Authenticate & Access Portal
+                </button>
+              </form>
+            ` : `
+              <form onsubmit="event.preventDefault(); window.app.loginAdmin(document.getElementById('adminEmail').value, document.getElementById('adminPass').value)" class="space-y-5">
+                <!-- Suggested Admin Email Banner -->
+                <div class="p-4 bg-purple-950/70 border border-purple-500/50 rounded-2xl text-xs text-purple-200 flex items-center justify-between gap-3 shadow-inner">
+                  <div>
+                    <span class="text-xs text-purple-300 font-extrabold uppercase block">Suggested Admin Email</span>
+                    <code class="font-mono font-bold text-white text-sm">${window.ADMIN_ACCOUNT.email}</code>
+                  </div>
+                  <button type="button" onclick="window.app.fillAdminEmail()" class="btn-secondary text-xs py-2 px-3 border-purple-500/50 text-purple-200 hover:bg-purple-900">
+                    ⚡ Auto-Fill
+                  </button>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">🛡️ Administrator Email</label>
+                  <input
+                    type="email"
+                    id="adminEmail"
+                    placeholder="admin@quantumfest.edu"
+                    class="form-input"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">🔑 Admin Passcode</label>
+                  <input
+                    type="password"
+                    id="adminPass"
+                    placeholder="Enter admin passcode"
+                    class="form-input"
+                    required
+                  />
+                </div>
+
+                <button type="submit" class="btn-gold w-full justify-center py-4 text-base mt-2">
+                  🛡️ Authenticate Administrator
+                </button>
+              </form>
+            `}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // ------------------------------------------------------------------
+  // EVENT INFO RENDERER
+  // ------------------------------------------------------------------
+  function renderEventInfo() {
+    const details = window.EVENT_DETAILS;
+
+    return `
+      <div class="space-y-8">
+        <div class="glass-panel p-8 border-l-4 border-l-cyan-400 space-y-4">
+          <span class="badge badge-gold">🎉 OFFICIAL EVENT SPECIFICATION</span>
+          <h2 class="text-4xl font-black text-white tracking-tight">${details.functionName} — ${details.eventName}</h2>
+          <p class="text-cyan-300 font-bold text-xl">Chief Guest & Judge: <b class="text-white">${details.guestName}</b></p>
+          
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+            <div class="stat-card">
+              <span class="text-slate-400 text-xs font-black uppercase block">Venue</span>
+              <span class="font-black text-white text-xl mt-1 block">📍 ${details.venue}</span>
+            </div>
+            <div class="stat-card">
+              <span class="text-slate-400 text-xs font-black uppercase block">Slot</span>
+              <span class="font-black text-purple-300 text-xl mt-1 block">🏷️ ${details.slot}</span>
+            </div>
+            <div class="stat-card">
+              <span class="text-slate-400 text-xs font-black uppercase block">Timing Window</span>
+              <span class="font-black text-cyan-300 text-xl mt-1 block">⏰ ${details.eventTime}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-panel p-8 space-y-4">
+          <h3 class="font-black text-2xl text-white">📝 Detailed Event Description</h3>
+          <p class="text-slate-200 text-lg leading-relaxed">
+            ${details.description}
+          </p>
+          <div class="bg-cyan-950/70 border border-cyan-500/50 p-5 rounded-2xl text-cyan-100 text-base flex items-center gap-4">
+            <span class="text-2xl">💡</span>
+            <span>The presentation should demonstrate the <b>significance of the topic, technical knowledge, originality, and practical relevance</b>.</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderDashboard(account, myTeam, mySubmission) {
+    if (account?.isAdmin) {
+      return `
+        <div class="glass-panel p-10 text-center max-w-2xl mx-auto my-12 space-y-6 border-purple-500/40">
+          <div class="w-24 h-24 bg-purple-900/60 rounded-3xl flex items-center justify-center text-5xl mx-auto border border-purple-500/50 text-purple-300 shadow-2xl shadow-purple-950/50">
+            🛡️
+          </div>
+          <h2 class="text-3xl font-black text-white">Welcome Event Administrator</h2>
+          <p class="text-slate-300 text-base max-w-md mx-auto">
+            Logged in with full Event Coordinator command access. Assign team presentation times, review uploaded papers, and control schedules.
+          </p>
+          <div>
+            <button onclick="window.app.setTab('admin')" class="btn-gold text-base px-8 py-4">
+              ⚙️ Open Admin Command Hub
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    if (!myTeam) return '<div class="glass-panel p-8 text-center text-rose-400 font-bold">No linked team found.</div>';
+
+    const hasAssignedTime = myTeam.assignedTime && myTeam.assignedTime.trim();
+
+    return `
+      <div class="space-y-8">
+        <!-- Hero Team Card -->
+        <section>
+          <div class="glass-panel p-8 rounded-3xl border-l-4 border-l-amber-400">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
+              <div>
+                <div class="flex items-center gap-3 mb-2">
+                  <span class="badge badge-gold">⭐ YOUR REGISTERED TEAM</span>
+                  <span class="text-xs text-amber-300 font-black">
+                    ${hasAssignedTime ? "⏰ Schedule Time Assigned By Admin" : "⏳ Pending Admin Time Assignment"}
+                  </span>
+                </div>
+
+                <h2 class="text-4xl font-black text-white tracking-tight">
+                  ${myTeam.teamName}
+                </h2>
+                <p class="text-slate-300 text-base mt-1">
+                  Team ID: <span class="font-mono text-cyan-300 font-black">${myTeam.teamId}</span>
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-slate-950/90 p-5 rounded-2xl border border-amber-500/50 shadow-2xl min-w-[340px]">
+                <div class="text-center p-3 border-r border-white/15">
+                  <span class="text-xs text-slate-400 uppercase font-black block">Assigned Time</span>
+                  <span class="text-xl font-black ${hasAssignedTime ? "text-cyan-300" : "text-amber-400"} block mt-1">
+                    ${hasAssignedTime ? myTeam.assignedTime : "Pending Admin"}
+                  </span>
+                </div>
+
+                <div class="text-center p-3 border-r border-white/15">
+                  <span class="text-xs text-slate-400 uppercase font-black block">Date & Venue</span>
+                  <span class="text-sm font-extrabold text-white block mt-1">
+                    20 Aug • Hall 302
+                  </span>
+                </div>
+
+                <div class="text-center p-3">
+                  <span class="text-xs text-slate-400 uppercase font-black block">Chief Guest</span>
+                  <span class="text-sm font-extrabold text-purple-300 block mt-1">
+                    Mr. V. Manimaran
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- My Team Card -->
+          <div class="glass-panel p-8 space-y-6">
+            <div class="flex items-center justify-between pb-4 border-b border-white/15">
+              <div>
+                <h3 class="font-black text-xl text-white">👥 TEAM PROFILE</h3>
+                <p class="text-xs text-slate-300">Registered member details</p>
+              </div>
+              <span class="badge badge-cyan font-mono text-sm">${myTeam.teamId}</span>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <span class="text-slate-400 text-xs font-black uppercase block">Team Name</span>
+                <span class="text-white font-black text-2xl">${myTeam.teamName}</span>
+              </div>
+
+              <div>
+                <span class="text-slate-400 text-xs font-black uppercase block mb-1">Scheduled Presentation Time</span>
+                <div class="p-4 bg-slate-950/90 rounded-2xl border border-white/15 flex items-center justify-between">
+                  <span class="font-extrabold text-base ${hasAssignedTime ? "text-cyan-300" : "text-slate-300"}">
+                    ⏰ ${hasAssignedTime ? myTeam.assignedTime : "Waiting for Admin to set time..."}
+                  </span>
+                  ${hasAssignedTime ? '<span class="badge badge-emerald text-xs">Assigned</span>' : '<span class="badge badge-gold text-xs">Pending Admin</span>'}
+                </div>
+              </div>
+
+              <div>
+                <span class="text-slate-400 text-xs font-black uppercase block mb-2">Participant Member</span>
+                <div class="bg-slate-900/90 p-4 rounded-2xl border border-white/15 flex items-center gap-3.5">
+                  <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-purple-600 text-slate-950 font-black flex items-center justify-center text-base">
+                    1
+                  </div>
+                  <div>
+                    <span class="text-white font-extrabold text-base block">${currentAccount.name}</span>
+                    <span class="text-xs text-slate-300 font-mono">${currentAccount.email}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Paper Submission Status Card -->
+          <div class="glass-panel p-8 flex flex-col justify-between space-y-6">
+            <div>
+              <div class="flex items-center justify-between pb-4 border-b border-white/15">
+                <div>
+                  <h3 class="font-black text-xl text-white">📄 PAPER SUBMISSION</h3>
+                  <p class="text-xs text-slate-300">Presentation upload status</p>
+                </div>
+                <span class="badge ${mySubmission ? "badge-emerald" : "badge-purple"} text-xs">
+                  ${mySubmission ? "Submitted" : "Action Required"}
+                </span>
+              </div>
+
+              ${mySubmission ? `
+                <div class="space-y-4 mt-4">
+                  <div class="bg-emerald-950/60 border border-emerald-500/50 p-4 rounded-2xl text-emerald-200 text-sm flex items-center gap-3">
+                    <span class="text-2xl">✅</span>
+                    <span class="font-bold">Your paper presentation file is registered.</span>
+                  </div>
+
+                  <div>
+                    <span class="text-slate-400 text-xs block font-black uppercase">Paper Title</span>
+                    <h4 class="text-white font-extrabold text-xl leading-snug mt-1">${mySubmission.paperTitle}</h4>
+                  </div>
+
+                  <div class="bg-slate-950/90 p-4 rounded-2xl border border-white/15 flex items-center justify-between">
+                    <div class="flex items-center gap-3.5">
+                      <div class="w-12 h-12 bg-purple-950 rounded-xl flex items-center justify-center text-purple-300 font-black text-base border border-purple-500/40">
+                        PPT
+                      </div>
+                      <div>
+                        <span class="text-white font-bold text-sm block truncate max-w-[200px]">${mySubmission.fileName}</span>
+                        <span class="text-xs text-cyan-300 font-mono">${mySubmission.fileSize}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ` : `
+                <div class="text-center py-8">
+                  <div class="w-16 h-16 bg-cyan-950 rounded-2xl flex items-center justify-center text-3xl text-cyan-300 mx-auto mb-3 border border-cyan-500/40 shadow-xl">
+                    📤
+                  </div>
+                  <h4 class="text-white font-black text-xl mb-1">No Presentation File Uploaded</h4>
+                  <p class="text-slate-300 text-sm mb-5 max-w-sm mx-auto">
+                    Upload your paper presentation file (PPT / PPTX / PDF) so the Admin can assign your schedule slot.
+                  </p>
+                  <button onclick="window.app.setTab('submit')" class="btn-primary text-sm py-3 px-6">
+                    Upload Presentation File Now
+                  </button>
+                </div>
+              `}
+            </div>
+
+            ${mySubmission ? `
+              <div class="pt-4 border-t border-white/15 flex justify-end">
+                <button onclick="window.app.setTab('submit')" class="btn-secondary text-sm">
+                  ✏️ View / Replace Paper
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // ------------------------------------------------------------------
+  // CLEAN PAPER SUBMISSION (ONLY PAPER TITLE & UPLOAD OPTION)
+  // ------------------------------------------------------------------
+  function renderPaperSubmission(account, myTeam, mySubmission, settings) {
+    if (!myTeam) return '';
+
+    const canEdit = !mySubmission || settings.allowSubmissionEdits;
+    const attachedFile = window.selectedUploadFile || (mySubmission ? { name: mySubmission.fileName, size: mySubmission.fileSize } : null);
+
+    return `
+      <div class="max-w-2xl mx-auto space-y-6">
+        <div class="glass-panel p-8 border-l-4 border-l-cyan-400 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="badge badge-cyan mb-2">🔒 PAPER SUBMISSION PORTAL</span>
+            <h2 class="text-3xl font-black text-white">Upload Paper Presentation</h2>
+            <p class="text-slate-300 text-xs mt-1">
+              File submission is permanently linked to your team ID.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-4 bg-slate-950/90 p-4 rounded-2xl border border-white/15">
+            <div>
+              <span class="text-xs text-slate-400 uppercase font-black block">Team Name</span>
+              <span class="font-black text-cyan-300 text-lg">${myTeam.teamName}</span>
+            </div>
+            <div class="border-l border-white/15 pl-4">
+              <span class="text-xs text-slate-400 uppercase font-black block">Team ID</span>
+              <span class="font-mono text-purple-300 font-black text-lg">${myTeam.teamId}</span>
+            </div>
+          </div>
+        </div>
+
+        <form onsubmit="window.app.submitPaperForm(event)" class="glass-panel p-8 space-y-6">
+          <div class="form-group">
+            <label class="form-label">Paper Title <span class="text-rose-400">*</span></label>
+            <input id="paperTitle" type="text" ${!canEdit ? 'disabled' : ''} value="${mySubmission ? mySubmission.paperTitle : ''}" placeholder="e.g. Quantum Machine Learning for Real-Time Threat Detection" class="form-input" required />
+          </div>
+
+          <div class="pt-4 border-t border-white/15">
+            <label class="form-label mb-2 block">
+              Upload Presentation File (PPT / PPTX / PDF) <span class="text-rose-400">*</span> (Max 50 MB)
+            </label>
+
+            ${canEdit ? `
+              <div class="border-2 border-dashed border-cyan-500/50 hover:border-cyan-400 rounded-3xl p-8 text-center bg-slate-950/70 transition-all">
+                <input type="file" id="ppt-upload-file" accept=".ppt,.pptx,.pdf" onchange="window.app.handleFileSelect(this)" class="hidden" />
+                <label for="ppt-upload-file" class="cursor-pointer space-y-3 block">
+                  <div class="w-16 h-16 bg-cyan-950 rounded-2xl flex items-center justify-center text-3xl text-cyan-300 mx-auto border border-cyan-500/50 shadow-lg">
+                    📁
+                  </div>
+                  <div><span class="text-cyan-400 font-extrabold hover:underline text-base">Click to browse presentation file</span> or drag & drop</div>
+                  <p class="text-xs text-slate-400">Supports .ppt, .pptx, or .pdf up to 50MB</p>
+                </label>
+
+                ${attachedFile ? `
+                  <div class="mt-4 p-4 bg-slate-900 rounded-2xl border border-cyan-500/60 flex items-center justify-between max-w-md mx-auto shadow-lg">
+                    <div class="flex items-center gap-3.5">
+                      <span class="text-2xl">📊</span>
+                      <div class="text-left">
+                        <span class="text-sm text-white font-bold block truncate max-w-[200px]">${attachedFile.name}</span>
+                        <span class="text-xs text-cyan-300 font-mono">${attachedFile.size}</span>
+                      </div>
+                    </div>
+                    <span class="badge badge-emerald text-xs">Attached</span>
+                  </div>
+                ` : ''}
+              </div>
+            ` : `
+              <div class="bg-slate-950/90 p-4 rounded-xl border border-white/15 flex items-center justify-between">
+                <span class="text-white font-bold text-sm">${attachedFile ? attachedFile.name : "No file attached"}</span>
+                <span class="badge badge-readonly">Locked</span>
+              </div>
+            `}
+          </div>
+
+          ${canEdit ? `
+            <div class="pt-4 flex justify-end">
+              <button type="submit" class="btn-gold text-base px-8 py-4">
+                🚀 ${mySubmission ? "Update Presentation File" : "Submit Presentation File"}
+              </button>
+            </div>
+          ` : ''}
+        </form>
+      </div>
+    `;
+  }
+
+  function renderCompleteSchedule(schedule, myTeam) {
+    return `
+      <div class="space-y-6">
+        <div class="glass-panel p-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-3 mb-1">
+              <h2 class="text-3xl font-black text-white">Presentation Schedule Timeline</h2>
+              <span class="badge badge-purple">Admin Assigned Schedule</span>
+            </div>
+            <p class="text-slate-300 text-xs">
+              Presentation timeline (9:00 AM – 10:30 AM) in Hall No. 302. Chief Guest: Mr. V. Manimaran.
+            </p>
+          </div>
+        </div>
+
+        <div class="glass-panel p-8 overflow-x-auto">
+          ${schedule.length === 0 ? `
+            <div class="text-center py-14 text-slate-300">
+              <div class="text-5xl mb-3">🗓️</div>
+              <p class="font-black text-white text-xl">No Teams Registered Yet</p>
+              <p class="text-sm text-slate-400 mt-1">Log in with your Email, Team Name, and password (123456) to access your schedule!</p>
+            </div>
+          ` : `
+            <table class="schedule-table">
+              <thead>
+                <tr>
+                  <th>Order</th>
+                  <th>Assigned Schedule Time</th>
+                  <th>Team Name</th>
+                  <th>Team ID</th>
+                  <th>Paper Title</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${schedule.map((item) => {
+                  const isMyTeam = myTeam && item.teamId === myTeam.teamId;
+                  return `
+                    <tr class="${isMyTeam ? "your-team-row" : ""}">
+                      <td>
+                        <span class="w-10 h-10 rounded-xl font-black flex items-center justify-center text-sm ${
+                          isMyTeam ? "bg-amber-400 text-slate-950 shadow-md shadow-amber-400/40" : "bg-slate-800 text-cyan-300 border border-white/15"
+                        }">
+                          #${item.order}
+                        </span>
+                      </td>
+                      <td>
+                        <span class="font-extrabold text-sm ${item.isTimeAssigned ? "text-cyan-300" : "text-amber-400 italic"} block">
+                          ⏰ ${item.timeSlot}
+                        </span>
+                        <span class="text-xs text-slate-400 block">${item.venue}</span>
+                      </td>
+                      <td>
+                        <span class="font-black text-white text-base">${item.teamName}</span>
+                        ${isMyTeam ? '<span class="badge badge-gold text-xs ml-2">⭐ YOUR TEAM</span>' : ''}
+                      </td>
+                      <td><span class="font-mono text-xs text-purple-300 font-bold">${item.teamId}</span></td>
+                      <td><span class="text-xs text-slate-200 font-semibold">${item.submission ? item.submission.paperTitle : '<i class="text-slate-500">Pending upload</i>'}</span></td>
+                      <td>
+                        ${item.isTimeAssigned ? '<span class="badge badge-emerald text-xs">Time Assigned</span>' : '<span class="badge badge-gold text-xs">Pending Admin</span>'}
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          `}
+        </div>
+      </div>
+    `;
+  }
+
+  // ------------------------------------------------------------------
+  // ADMIN PANEL WITH LIVE LOGGED IN TEAMS TABLE & TIME ASSIGNMENT
+  // ------------------------------------------------------------------
+  function renderAdminPanel(schedule, settings, submissions, teams) {
+    return `
+      <div class="space-y-8">
+        <!-- Admin Header -->
+        <div class="glass-panel p-8 border-purple-500/50 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="badge badge-purple mb-2">🛡️ ADMIN COMMAND HUB</span>
+            <h2 class="text-3xl font-black text-white">Live Participant Logins & Schedule Manager</h2>
+            <p class="text-xs text-slate-300 mt-1">As soon as participants log in, their teams appear below live so you can assign their presentation starting time.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <button onclick="window.app.autoAssignAllTimes()" class="btn-gold text-xs py-3 px-5">⚡ Auto-Assign 8-Min Slots (From 9:00 AM)</button>
+          </div>
+        </div>
+
+        <!-- 👥 Live Logged-In Participant Teams Table -->
+        <div class="glass-panel p-8">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <h3 class="font-black text-xl text-white flex items-center gap-2">
+                👥 Registered & Logged-In Participant Teams (${teams.length})
+              </h3>
+              <p class="text-xs text-slate-400">Live real-time feed of all teams created upon participant login.</p>
+            </div>
+            <span class="badge badge-purple font-mono font-extrabold text-xs">${teams.length} Active Logins</span>
+          </div>
+
+          ${teams.length === 0 ? `
+            <div class="text-center py-14 text-slate-300 border border-dashed border-white/15 rounded-2xl">
+              <div class="text-5xl mb-2">👤</div>
+              <p class="font-black text-white text-xl">No Participant Logins Yet</p>
+              <p class="text-sm text-slate-400 mt-1">As soon as participants log in with their Email & Team Name, they will appear here live so you can assign their presentation starting time.</p>
+            </div>
+          ` : `
+            <div class="overflow-x-auto">
+              <table class="schedule-table">
+                <thead>
+                  <tr>
+                    <th>Team ID</th>
+                    <th>Team Name</th>
+                    <th>User Email</th>
+                    <th>Paper Status</th>
+                    <th>Current Schedule Time</th>
+                    <th>Give / Set Schedule Time</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${teams.map((team, idx) => {
+                    const sub = submissions[team.teamId];
+                    return `
+                      <tr>
+                        <td><span class="font-mono text-xs text-purple-300 font-bold">${team.teamId}</span></td>
+                        <td><span class="font-black text-white text-base">${team.teamName}</span></td>
+                        <td><span class="text-xs text-cyan-300 font-mono">${team.leaderEmail}</span></td>
+                        <td>
+                          ${sub ? '<span class="badge badge-emerald text-xs">Uploaded</span>' : '<span class="badge badge-readonly text-xs">Pending Upload</span>'}
+                        </td>
+                        <td>
+                          <span class="font-extrabold text-xs ${team.assignedTime ? "text-cyan-300" : "text-amber-400 italic"}">
+                            ${team.assignedTime || "Pending Admin Time"}
+                          </span>
+                        </td>
+                        <td class="w-64">
+                          <input
+                            type="text"
+                            id="time-input-${team.teamId}"
+                            value="${team.assignedTime || ''}"
+                            placeholder="e.g. 9:00 AM – 9:08 AM"
+                            class="form-input text-xs py-2 px-3 bg-slate-900 border-white/15"
+                          />
+                        </td>
+                        <td>
+                          <div class="flex items-center gap-2">
+                            <button
+                              onclick="window.app.assignTeamTime('${team.teamId}', document.getElementById('time-input-${team.teamId}').value)"
+                              class="btn-primary text-xs py-2 px-4"
+                            >
+                              💾 Save Time
+                            </button>
+                            ${sub ? `
+                              <button
+                                onclick="window.app.viewSubModal('${team.teamId}')"
+                                class="btn-secondary text-xs py-2 px-3"
+                              >
+                                📄 Review
+                              </button>
+                            ` : ''}
+                          </div>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          `}
+        </div>
+
+        ${adminSelectedSub ? `
+          <div class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+            <div class="glass-panel p-8 max-w-2xl w-full space-y-4 border-cyan-500/50 shadow-2xl">
+              <div class="flex items-center justify-between border-b border-white/15 pb-3">
+                <h3 class="font-bold text-white text-xl">${adminSelectedSub.paperTitle}</h3>
+                <button onclick="window.app.closeSubModal()" class="text-slate-400 hover:text-white text-2xl font-bold">✕</button>
+              </div>
+              <div class="flex justify-end pt-3">
+                <button onclick="window.app.downloadMockFile('${adminSelectedSub.fileName}')" class="btn-primary text-xs">📥 Download Presentation File (${adminSelectedSub.fileName})</button>
+              </div>
+            </div>
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }
+
+  window.appState.subscribe(() => {
+    render();
+  });
+
+  document.addEventListener("DOMContentLoaded", () => {
+    render();
+  });
+  if (document.readyState === "complete" || document.readyState === "interactive") {
+    render();
+  }
+})();
+  </script>
+</body>
+</html>
